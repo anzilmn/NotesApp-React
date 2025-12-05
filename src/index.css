@@ -1,0 +1,198 @@
+/* --- Global & Base Setup --- */
+:root {
+  --background-dark: #1e1e1e; /* Deep dark editor background */
+  --card-dark: #252526;       /* Slightly lighter card background */
+  --text-primary: #cccccc;    /* Light gray text */
+  --accent-cyan: #00bcd4;     /* Bright cyan accent (like code syntax) */
+  --accent-yellow: #ffc107;   /* Warning/Edit yellow */
+  --accent-red: #f44336;      /* Error/Delete red */
+  --success-green: #4caf50;   /* Success green */
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', 'Roboto Mono', monospace, sans-serif; /* Monospace/Clean font combo */
+  background-color: var(--background-dark);
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* --- Header Component --- */
+.header {
+  background-color: var(--card-dark);
+  color: var(--accent-cyan);
+  padding: 25px 0;
+  text-align: center;
+  margin-bottom: 40px;
+  border-radius: 6px;
+  border-bottom: 2px solid var(--accent-cyan);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.header p {
+    margin-top: 5px;
+    color: #999;
+}
+
+/* --- Note Form --- */
+.note-form {
+  background-color: var(--card-dark);
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  margin-bottom: 40px;
+}
+
+.note-form h3 {
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: 10px;
+}
+
+.note-form input[type="text"],
+.note-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  /* Dark input fields */
+  background-color: var(--background-dark); 
+  color: var(--text-primary);
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.note-form input[type="text"]:focus,
+.note-form textarea:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 1px var(--accent-cyan);
+  outline: none;
+}
+
+.note-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Form Buttons */
+.note-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-right: 10px;
+  transition: opacity 0.2s;
+}
+
+.note-form button[type="submit"] {
+  background-color: var(--success-green);
+  color: #fff;
+}
+
+.note-form button[type="submit"]:hover {
+  opacity: 0.8;
+}
+
+.note-form .cancel-button {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* --- Notes List --- */
+h2 {
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--accent-cyan);
+    padding-bottom: 10px;
+    margin-top: 40px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* --- Note Item --- */
+.note-item {
+  background-color: var(--card-dark);
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  /* Accent line on the side */
+  border-left: 4px solid var(--accent-cyan);
+  transition: transform 0.2s, border-left-color 0.2s;
+}
+
+.note-item:hover {
+    transform: translateY(-2px);
+    border-left-color: var(--accent-yellow); /* Color changes on hover */
+}
+
+.note-item h3 {
+  margin-top: 0;
+  color: var(--accent-cyan);
+  font-size: 1.3em;
+  border-bottom: 1px dashed #3a3a3a;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.note-item p {
+    white-space: pre-wrap;
+    color: var(--text-primary);
+}
+
+.note-item small {
+    display: block;
+    margin-bottom: 15px;
+    color: #999;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.note-item .actions button {
+  padding: 8px 12px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Edit Button (Yellow/Warning) */
+.note-item .actions button:first-child {
+  background-color: var(--accent-yellow); 
+  color: #1e1e1e;
+}
+
+/* Delete Button (Red/Error) */
+.note-item .actions .delete-button {
+  background-color: var(--accent-red); 
+  color: white;
+}
